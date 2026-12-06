@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="与 Achilles 的 AI 数字分身聊聊篮球、音乐、AI 与编程学习。基于公开资料回答，并非本人实时回复。">
+  <meta name="color-scheme" content="dark">
+  <title>与 Achilles 聊聊 · 数字分身</title>
+  <link rel="stylesheet" href="chat.css">
+  <script src="config.js" defer></script>
+  <script src="transport.js" defer></script>
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">跳到提问框</a>
+  <header class="topbar">
+    <a class="brand homepage-link" href="https://achilles1030.github.io/personal-homepage/"><span class="brand-mark">AS</span><span>ACHILLES <span class="brand-light">/ DIGITAL TWIN</span></span></a>
+    <a class="back-link homepage-link" href="https://achilles1030.github.io/personal-homepage/">个人主页</a>
+  </header>
+  <main class="workspace">
+    <aside class="profile" aria-label="数字分身介绍">
+      <div class="profile-top">
+        <div class="eyebrow">保持好奇，持续前进</div>
+        <h1>另一种<br>认识我的<span>方式。</span></h1>
+        <p class="profile-intro">从篮球与音乐，<br>聊到 AI 与编程学习。</p>
+      </div>
+      <div class="identity-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="identity-monogram">AS<span>ACHILLES SONG</span></div></div>
+      <div class="identity-card"><span class="small-label">公开资料</span><h2>宋筱潇 <span>Achilles</span></h2><p>天津大学深圳未来技术学院<br>计算机专业学生</p></div>
+      <div class="topic-list" aria-label="可以聊的主题"><span>篮球</span><span>音乐</span><span>AI</span><span>编程学习</span></div>
+      <p class="profile-note">我是基于公开资料回答的 AI 数字分身，<br>不是本人实时在线，也不能代本人作承诺。</p>
+    </aside>
+    <section class="chat-panel" aria-label="聊天">
+      <div class="chat-header"><div><span class="small-label">LET’S TALK</span><h2>与 Achilles 聊聊</h2></div><button id="clear-chat" class="text-button" type="button">清空对话</button></div>
+      <div id="service-banner" class="service-banner" role="status"><span id="mode-label">尚未连接</span><p id="mode-description">聊天服务尚未启用。可以先体验本地模拟对话。</p><button id="demo-toggle" type="button">体验本地演示</button></div>
+      <div id="conversation" class="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="对话记录" tabindex="0">
+        <div id="welcome" class="welcome"><span class="hello-mark" aria-hidden="true">AS</span><h3>你好，很高兴认识你。</h3><p>你可以问我主页里的故事，<br>或者一起聊聊学习的新想法。</p>
+          <div class="suggestions" aria-label="试试这些问题">
+            <button type="button" data-question="你为什么喜欢篮球？"><span>你为什么喜欢篮球？</span><small>专注、团队与个人的力量</small></button>
+            <button type="button" data-question="你为什么选择计算机专业？"><span>你为什么选择计算机专业？</span><small>关于专业与未来的想法</small></button>
+            <button type="button" data-question="你目前最想提升什么能力？"><span>你目前最想提升什么能力？</span><small>编程与观察</small></button>
+            <button type="button" data-question="音乐对你有什么意义？"><span>音乐对你有什么意义？</span><small>情感的表达与享受</small></button>
+            <button type="button" data-question="你如何看待财富？"><span>你如何看待财富？</span><small>努力与取舍</small></button>
+            <button type="button" data-question="你目前有哪些成果？"><span>你目前有哪些成果？</span><small>个人主页与篮球训练分析程序</small></button>
+          </div>
+        </div>
+      </div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="question">你的问题</label>
+        <textarea id="question" rows="2" maxlength="500" placeholder="写下你想聊的话题……" aria-describedby="input-hint privacy-notice" required></textarea>
+        <div class="composer-bottom"><span id="input-hint">Enter 发送 · Shift + Enter 换行</span><div><span id="character-count" aria-live="off">0 / 500</span><button id="send-button" type="submit" disabled>发送</button></div></div>
+      </form>
+      <p id="chat-status" class="chat-status" role="status"></p>
+      <p id="privacy-notice" class="privacy-notice">真实聊天会将问题及必要上下文交由 DeepSeek 处理。请勿填写电话、住址、证件等敏感信息。本页不持久保存聊天记录，清空或刷新后移除。<a id="feedback-link" href="https://achilles1030.github.io/personal-homepage/#feedback">给本人留言</a></p>
+    </section>
+  </main>
+  <footer class="footer"><span>ACHILLES SONG</span><span>保持热爱，奔赴下一程山海。</span></footer>
+  <noscript><p class="noscript">聊天需要启用 JavaScript。你仍可以打开个人主页或使用原有反馈入口。</p></noscript>
+</body>
+</html>

@@ -438,6 +438,9 @@
     .reveal.visible { opacity: 1; transform: none; }
 
     @media (max-width: 760px) {
+      .nav-inner { height: auto; min-height: 78px; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
+      .nav-links { gap: 8px; flex-wrap: wrap; }
+      .nav-links .nav-pill { padding: 8px 12px; font-size: 14px; }
       .shell { width: min(100% - 30px, 1200px); }
       .nav-links a:not(.nav-pill) { display: none; }
       .hero { min-height: 900px; }
@@ -480,6 +483,7 @@
       <div class="nav-links">
         <a href="#about">关于我</a>
         <a href="#passions">热爱</a>
+        <a class="nav-pill" href="chat/" target="_blank" rel="noopener noreferrer">数字分身</a>
         <a class="nav-pill" href="#feedback">反馈 ↗</a>
         <a class="nav-pill" href="#hello">认识我 ↗</a>
       </div>
@@ -796,7 +800,7 @@
       if (!nickname || !message) { feedbackStatus.dataset.state = 'error'; feedbackStatus.textContent = '请填写昵称和反馈内容。'; return; }
       feedbackButton.disabled = true; feedbackButton.textContent = '提交中…'; feedbackStatus.textContent = '';
       try {
-        const response = await fetch('https://jkfsfjtixnfkgpdsgxnl.supabase.co/functions/v1/submit-feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message, email: '', website: '' }) });
+        const response = await fetch('https://wbgxxrvfpwgwylivmzbw.supabase.co/functions/v1/submit-feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message, email: '', website: '' }) });
         const result = await response.json().catch(() => ({}));
 if (!response.ok) throw new Error(result.error || `请求失败（${response.status}）`);
         feedbackForm.reset(); feedbackStatus.dataset.state = 'success'; feedbackStatus.textContent = '感谢你的反馈，已成功送达。';
